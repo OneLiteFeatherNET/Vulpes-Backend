@@ -19,7 +19,8 @@ public interface ProjectModelResponseDTO {
      * @param projectUrl  the project URL
      * @param docuUrl     the documentation URL
      * @param description the description of the project
-     * @param labor       whether the project is a labor project
+     * @param labor           whether the project is a labor project
+     * @param packIconAssetId the texture asset used as the icon of the resource pack, {@code null} for none
      */
     @Schema(
             name = "ResponseProjectModelDTO",
@@ -33,16 +34,21 @@ public interface ProjectModelResponseDTO {
             @Schema(description = "Project URL") String projectUrl,
             @Schema(description = "Documentation URL") String docuUrl,
             @Schema(description = "Description of the project") String description,
-            @Schema(description = "Labor status of the project") boolean labor
+            @Schema(description = "Labor status of the project") boolean labor,
+            @Schema(description = "ID of the texture asset used as the icon of the resource pack, null for none. "
+                    + "Lets the project list show the icon without reading the pack meta of each project.",
+                    nullable = true)
+            UUID packIconAssetId
     ) implements ProjectModelResponseDTO {
 
         /**
          * Creates a DTO from a ProjectEntity.
          *
-         * @param model the ProjectEntity to convert
+         * @param model           the ProjectEntity to convert
+         * @param packIconAssetId the icon asset of the project's resource pack, {@code null} for none
          * @return a new ProjectModelDTO instance
          */
-        public static ProjectModelDTO createDTO(ProjectEntity model) {
+        public static ProjectModelDTO createDTO(ProjectEntity model, UUID packIconAssetId) {
             return new ProjectModelDTO(
                     model.getId(),
                     model.getDisplayName(),
@@ -50,7 +56,8 @@ public interface ProjectModelResponseDTO {
                     model.getProjectUrl(),
                     model.getDocuUrl(),
                     model.getDescription(),
-                    model.isLabor()
+                    model.isLabor(),
+                    packIconAssetId
             );
         }
     }

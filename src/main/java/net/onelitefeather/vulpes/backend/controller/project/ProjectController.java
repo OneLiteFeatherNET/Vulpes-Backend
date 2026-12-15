@@ -126,7 +126,7 @@ public class ProjectController {
     @Produces(MediaType.APPLICATION_JSON)
     public HttpResponse<ProjectModelResponseDTO.ProjectModelDTO> getById(@PathVariable UUID id) {
         return HttpResponse.ok(projectService.findById(id)
-                .map(ProjectModelResponseDTO.ProjectModelDTO::createDTO)
+                .map(projectService::describe)
                 .orElseThrow(ApiException::projectNotFound));
     }
 
@@ -162,7 +162,7 @@ public class ProjectController {
     @Produces(MediaType.APPLICATION_JSON)
     public HttpResponse<ProjectModelResponseDTO.ProjectModelDTO> getByKey(@PathVariable String key) {
         return HttpResponse.ok(projectService.findProjectByKey(key)
-                .map(ProjectModelResponseDTO.ProjectModelDTO::createDTO)
+                .map(projectService::describe)
                 .orElseThrow(ApiException::projectNotFound));
     }
 
