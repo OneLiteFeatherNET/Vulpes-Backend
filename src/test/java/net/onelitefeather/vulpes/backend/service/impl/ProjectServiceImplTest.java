@@ -137,7 +137,8 @@ class ProjectServiceImplTest {
     @BeforeEach
     void setUp() {
         projectRepository = new FakeProjectRepository();
-        service = new ProjectServiceImpl(projectRepository);
+        // No project has a pack here, so none has a pack icon.
+        service = new ProjectServiceImpl(projectRepository, (packType, projectIds) -> List.of());
     }
 
     @Test
