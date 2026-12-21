@@ -79,6 +79,12 @@ class PageOrderIntegrationTest {
         given().get(path + "/?size=1").then().statusCode(200);
     }
 
+    @Test
+    @DisplayName("the project list can be read in the default order")
+    void projectList_readsInDefaultOrder() {
+        given().get("/project/?size=1").then().statusCode(200);
+    }
+
     private String attributePath() {
         ProjectModelResponseDTO.ProjectModelDTO project = given()
                 .contentType(ContentType.JSON)

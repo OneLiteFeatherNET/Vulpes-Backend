@@ -30,6 +30,7 @@ class ProjectServiceImplTest {
      */
     private static class FakeProjectRepository implements ProjectRepository {
         final Map<UUID, ProjectEntity> store = new LinkedHashMap<>();
+        Pageable requested;
 
         @Override
         public <S extends ProjectEntity> S save(S entity) {
@@ -126,6 +127,7 @@ class ProjectServiceImplTest {
 
         @Override
         public Page<ProjectEntity> findAll(Pageable pageable) {
+            requested = pageable;
             List<ProjectEntity> all = new ArrayList<>(store.values());
             return Page.of(all, pageable, (long) all.size());
         }
@@ -164,5 +166,16 @@ class ProjectServiceImplTest {
 
         assertEquals(ErrorCode.RESOURCE_CONFLICT, exception.code());
         assertEquals(1, projectRepository.findAll().size());
+    }
+
+    @Test
+    @DisplayName("getAll() asks for the oldest project first, so the pages don't overlap")
+    void getAll_unsorted_ordersByCreation() {
+        service.getAll(Pageable.from(0, 10));
+
+        assertEquals(
+                List.of(Sort.Order.asc("creationDate"), Sort.Order.asc("id")),
+                projectRepository.requested.getSort().getOrderBy()
+        );
     }
 }
