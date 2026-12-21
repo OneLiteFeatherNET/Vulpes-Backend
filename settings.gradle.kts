@@ -33,7 +33,7 @@ dependencyResolutionManagement {
     versionCatalogs {
         create("libs") {
             version("micronaut", "5.1.0")
-            version("vulpes.model", "3.12.0")
+            version("vulpes.model", "3.12.1")
             version("uuid.creator", "6.1.1")
             version("datafaker", "3.0.0")
             version("jetbrains.annotation", "26.1.0")
