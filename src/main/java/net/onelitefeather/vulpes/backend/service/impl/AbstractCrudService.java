@@ -8,6 +8,7 @@ import net.onelitefeather.vulpes.api.model.project.ProjectEntity;
 import net.onelitefeather.vulpes.api.repository.ProjectRepository;
 import net.onelitefeather.vulpes.backend.exception.ApiException;
 import net.onelitefeather.vulpes.backend.service.CrudService;
+import net.onelitefeather.vulpes.backend.service.StablePageOrder;
 
 import java.util.List;
 import java.util.Locale;
@@ -355,7 +356,7 @@ public abstract class AbstractCrudService<E, ID, REQ, RES> implements CrudServic
     @Override
     public Page<RES> getAll(UUID projectId, Pageable pageable) {
         requireProjectScoped();
-        return findByProjectFn.apply(projectId, pageable).map(dtoListMapper);
+        return findByProjectFn.apply(projectId, StablePageOrder.of(pageable)).map(dtoListMapper);
     }
 
     /**
