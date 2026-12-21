@@ -18,6 +18,7 @@ import net.onelitefeather.vulpes.backend.entity.asset.ProjectAssetRepository;
 import net.onelitefeather.vulpes.backend.entity.asset.ProjectAssetRevisionRepository;
 import net.onelitefeather.vulpes.backend.exception.ApiException;
 import net.onelitefeather.vulpes.backend.service.AssetService;
+import net.onelitefeather.vulpes.backend.service.StablePageOrder;
 import net.onelitefeather.vulpes.backend.storage.AssetStorage;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -114,9 +115,10 @@ public class AssetServiceImpl extends AbstractCrudService<ProjectAssetEntity, UU
 
     @Override
     public Page<AssetResponseDTO> getAll(UUID projectId, @Nullable AssetKind kind, Pageable pageable) {
+        Pageable ordered = StablePageOrder.of(pageable);
         Page<ProjectAssetEntity> page = kind == null
-                ? assetRepository.findByProjectId(projectId, pageable)
-                : assetRepository.findByProjectIdAndKind(projectId, kind, pageable);
+                ? assetRepository.findByProjectId(projectId, ordered)
+                : assetRepository.findByProjectIdAndKind(projectId, kind, ordered);
         return page.map(asset -> AssetResponseMapper.toDto(asset, derivedIdsOf(assetRepository, asset)));
     }
 

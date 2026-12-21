@@ -145,6 +145,13 @@ class AssetControllerIntegrationTest implements TestPropertyProvider {
     }
 
     @Test
+    @DisplayName("the asset list can be read in the default order, of every kind and of one")
+    void assetList_readsInDefaultOrder() {
+        given().when().get(assetPath("/?size=1")).then().statusCode(200);
+        given().when().get(assetPath("/?kind=TEXTURE&size=1")).then().statusCode(200);
+    }
+
+    @Test
     void uploadPngReturns201WithDimensionsAndSha1() {
         byte[] png = AssetFixtures.png(16, 8);
         String key = "vulpes:item/png-" + UUID.randomUUID().toString().substring(0, 8);
