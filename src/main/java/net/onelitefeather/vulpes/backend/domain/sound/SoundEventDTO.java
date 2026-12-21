@@ -18,7 +18,6 @@ import net.onelitefeather.vulpes.api.model.sound.SoundEventEntity;
 import net.onelitefeather.vulpes.api.model.sound.SoundSource;
 import net.onelitefeather.vulpes.backend.validation.ColumnLength;
 import net.onelitefeather.vulpes.backend.validation.KeyFormat;
-import net.onelitefeather.vulpes.backend.validation.ValidationGroup;
 
 import java.util.List;
 import java.util.UUID;

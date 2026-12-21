@@ -6,7 +6,6 @@ import net.onelitefeather.vulpes.api.model.advancement.AdvancementFrameType;
 import net.onelitefeather.vulpes.api.model.project.ProjectEntity;
 import net.onelitefeather.vulpes.backend.domain.error.ErrorCode;
 import net.onelitefeather.vulpes.backend.domain.copy.CopyDTO;
-import net.onelitefeather.vulpes.backend.domain.advancement.AdvancementModelDTO;
 import net.onelitefeather.vulpes.backend.domain.advancement.AdvancementModelResponseDTO;
 import net.onelitefeather.vulpes.backend.exception.ApiException;
 import net.onelitefeather.vulpes.backend.copier.EntityCopier;

@@ -9,7 +9,6 @@ import jakarta.validation.constraints.Null;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import net.onelitefeather.vulpes.api.model.font.FontStringEntity;
-import net.onelitefeather.vulpes.backend.validation.ValidationGroup;
 import net.onelitefeather.vulpes.backend.validation.ColumnLength;
 import net.onelitefeather.vulpes.backend.validation.FontPart;
 

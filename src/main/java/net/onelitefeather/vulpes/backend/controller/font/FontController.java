@@ -25,8 +25,6 @@ import net.onelitefeather.vulpes.backend.service.FontService;
 
 import java.util.UUID;
 
-import static net.onelitefeather.vulpes.backend.domain.font.FontModelResponseDTO.*;
-
 @Controller("/project/{projectId}/font")
 public class FontController {
 

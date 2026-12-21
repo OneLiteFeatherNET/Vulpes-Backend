@@ -7,7 +7,6 @@ import net.onelitefeather.vulpes.api.model.dimension.Skybox;
 import net.onelitefeather.vulpes.api.model.project.ProjectEntity;
 import net.onelitefeather.vulpes.backend.copier.EntityCopier;
 import net.onelitefeather.vulpes.backend.domain.copy.RelationalCopyDTO;
-import net.onelitefeather.vulpes.backend.domain.dimension.DimensionModelDTO;
 import net.onelitefeather.vulpes.backend.domain.dimension.DimensionModelResponseDTO;
 import net.onelitefeather.vulpes.backend.domain.dimension.DimensionRelation;
 import net.onelitefeather.vulpes.backend.domain.error.ErrorCode;

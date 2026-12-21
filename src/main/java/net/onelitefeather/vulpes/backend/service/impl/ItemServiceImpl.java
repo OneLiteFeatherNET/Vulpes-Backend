@@ -162,7 +162,7 @@ public class ItemServiceImpl
                 .orElseThrow(() -> ApiException.notFound(LORE_ENTRY));
 
         loreLines.remove(entryToMove);
-        int clampedIndex = Math.max(0, Math.min(newIndex, loreLines.size()));
+        int clampedIndex = Math.clamp(newIndex, 0, loreLines.size());
         loreLines.add(clampedIndex, entryToMove);
         reindex(loreLines);
 

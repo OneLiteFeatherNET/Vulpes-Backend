@@ -12,7 +12,6 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import net.onelitefeather.vulpes.api.model.sound.SoundFileSource;
-import net.onelitefeather.vulpes.backend.validation.ValidationGroup;
 import net.onelitefeather.vulpes.backend.validation.ColumnLength;
 
 import java.util.UUID;

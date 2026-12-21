@@ -6,7 +6,6 @@ import net.onelitefeather.vulpes.api.model.project.ProjectEntity;
 import net.onelitefeather.vulpes.backend.copier.EntityCopier;
 import net.onelitefeather.vulpes.backend.domain.copy.RelationalCopyDTO;
 import net.onelitefeather.vulpes.backend.domain.error.ErrorCode;
-import net.onelitefeather.vulpes.backend.domain.font.FontModelDTO;
 import net.onelitefeather.vulpes.backend.domain.font.FontModelResponseDTO;
 import net.onelitefeather.vulpes.backend.domain.font.FontRelation;
 import net.onelitefeather.vulpes.backend.exception.ApiException;
