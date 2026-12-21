@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.1](https://github.com/OneLiteFeatherNET/Vulpes-Backend/compare/v3.9.0...v3.9.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **service:** keep the order of list pages stable across requests ([#318](https://github.com/OneLiteFeatherNET/Vulpes-Backend/issues/318)) ([f685120](https://github.com/OneLiteFeatherNET/Vulpes-Backend/commit/f685120df0473e5364e4576acae9c3416fb5e2c6))
+
 ## [3.9.0](https://github.com/OneLiteFeatherNET/Vulpes-Backend/compare/v3.8.0...v3.9.0) (2026-12-15)
 
 
