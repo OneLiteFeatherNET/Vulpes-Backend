@@ -13,6 +13,7 @@ import net.onelitefeather.vulpes.backend.domain.project.ProjectModelResponseDTO;
 import net.onelitefeather.vulpes.backend.entity.pack.PackIconRepository;
 import net.onelitefeather.vulpes.backend.exception.ApiException;
 import net.onelitefeather.vulpes.backend.service.ProjectService;
+import net.onelitefeather.vulpes.backend.service.StablePageOrder;
 
 import java.util.Collection;
 import java.util.List;
@@ -52,7 +53,7 @@ public class ProjectServiceImpl
      */
     @Override
     public Page<ProjectModelResponseDTO.ProjectModelDTO> getAll(Pageable pageable) {
-        Page<ProjectEntity> page = projectRepository.findAll(pageable);
+        Page<ProjectEntity> page = projectRepository.findAll(StablePageOrder.of(pageable));
         Map<UUID, UUID> icons = packIcons(
                 packIconRepository,
                 page.getContent().stream().map(ProjectEntity::getId).toList()

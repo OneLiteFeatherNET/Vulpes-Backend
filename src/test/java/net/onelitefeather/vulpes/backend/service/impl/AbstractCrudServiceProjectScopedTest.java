@@ -170,8 +170,10 @@ class AbstractCrudServiceProjectScopedTest {
     private TestAttributeService service;
     private ProjectEntity projectA;
     private ProjectEntity projectB;
+    private Pageable requested;
 
     private Page<AttributeEntity> findByProject(UUID projectId, Pageable pageable) {
+        requested = pageable;
         List<AttributeEntity> matching = attributeRepository.store.values().stream()
                 .filter(e -> e.getProject().getId().equals(projectId))
                 .toList();
@@ -288,6 +290,30 @@ class AbstractCrudServiceProjectScopedTest {
 
         assertEquals(2, page.getTotalSize());
         assertTrue(page.getContent().stream().allMatch(dto -> dto.projectId().equals(projectA.getId())));
+    }
+
+    @Test
+    @DisplayName("getAll() without a sort asks for the oldest first, so the pages don't overlap")
+    void getAll_unsorted_ordersByCreation() {
+        service.getAll(projectA.getId(), Pageable.from(2, 10));
+
+        assertEquals(2, requested.getNumber());
+        assertEquals(10, requested.getSize());
+        assertEquals(
+                List.of(Sort.Order.asc("creationDate"), Sort.Order.asc("id")),
+                requested.getSort().getOrderBy()
+        );
+    }
+
+    @Test
+    @DisplayName("getAll() keeps the requested sort and breaks its ties by id")
+    void getAll_sorted_breaksTiesById() {
+        service.getAll(projectA.getId(), Pageable.from(0, 10, Sort.of(Sort.Order.desc("name"))));
+
+        assertEquals(
+                List.of(Sort.Order.desc("name"), Sort.Order.asc("id")),
+                requested.getSort().getOrderBy()
+        );
     }
 
     @Test
